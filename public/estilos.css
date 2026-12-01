@@ -1,0 +1,349 @@
+body {
+    font: 1rem system-ui, sans-serif;
+    margin: 2rem;
+    background: #eff2f5;
+}
+
+main {
+    max-width: 48rem;
+    margin: auto;
+}
+
+.encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: 1rem;
+}
+
+.encabezado h1 {
+    margin: 0;
+}
+
+.acciones,
+.celda-acciones,
+.botones-modal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.botones-modal {
+    margin-top: 1rem;
+}
+
+button,
+.boton {
+    display: inline-block;
+    background: #074945;
+    color: white;
+    border: 0;
+    border-radius: .4rem;
+    padding: .6rem .9rem;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton-chico {
+    padding: .35rem .65rem;
+    font-size: .9rem;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+dialog {
+    border: 1px solid #94a3b8;
+    border-radius: .5rem;
+    width: min(92%, 26rem);
+    max-height: 85vh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: #0f172a99;
+}
+
+input,
+textarea {
+    width: 6rem;
+    padding: .4rem;
+    border: 1px solid #94a3b8;
+    border-radius: .3rem;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.form-vertical label {
+    display: block;
+    margin-top: .6rem;
+    margin-bottom: .2rem;
+}
+
+.form-vertical input:not([type="checkbox"]),
+.form-vertical textarea {
+    width: 100%;
+}
+
+.form-vertical input:disabled,
+.form-vertical textarea:disabled {
+    background: #f1f5f9;
+    opacity: .7;
+}
+
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+}
+
+.grupo-checks {
+    border: 1px solid #94a3b8;
+    border-radius: .4rem;
+    padding: .5rem .8rem;
+    margin: .6rem 0;
+}
+
+.opcion-check {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: .3rem 0;
+    cursor: pointer;
+}
+
+.opcion-check input[type="checkbox"] {
+    width: auto;
+}
+
+.resumen-caja {
+    padding: .5rem .7rem;
+    border: 1px solid #94a3b8;
+    border-radius: .4rem;
+    font-weight: 600;
+}
+
+.metodo-info {
+    font-size: .9rem;
+    font-weight: 600;
+    color: #155e59;
+    margin: .5rem 0;
+}
+
+/* Productos */
+.grid-tienda {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    .grid-tienda {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.tarjeta {
+    border: 1px solid #94a3b8;
+    border-radius: .5rem;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+    padding-bottom: .8rem;
+}
+
+.tarjeta:hover {
+    border-color: #155e59;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 10rem;
+    object-fit: contain;
+    display: block;
+    border-bottom: 1px solid #94a3b8;
+}
+
+.tarjeta h3 {
+    margin: .6rem .4rem .2rem;
+    font-size: 1rem;
+}
+
+.tarjeta .precio {
+    margin: 0;
+    font-weight: 600;
+    color: #155e59;
+}
+
+.stock-tarjeta {
+    margin: .25rem 0 .6rem;
+    font-size: .85rem;
+    color: #475569;
+}
+
+.img-detalle {
+    width: 100%;
+    height: 14rem;
+    object-fit: contain;
+    border-radius: .4rem;
+    border: 1px solid #94a3b8;
+}
+
+/* Tablas y Modal Carrito */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: .6rem;
+    border-bottom: 1px solid #94a3b8;
+}
+
+.tabla-carrito {
+    overflow-x: auto;
+}
+
+.acciones-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1rem 0;
+}
+
+#modal-carrito {
+    width: min(48rem, calc(100% - 3rem));
+    max-height: 85vh;
+    overflow: auto;
+}
+
+#modal-carrito input {
+    width: 4rem;
+    font: inherit;
+}
+
+
+/* Sección de mapa y ubicación */
+.seccion-ubicacion {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #94a3b8;
+}
+
+.seccion-ubicacion h2 {
+    margin-top: 0;
+}
+
+#mapa {
+    height: 420px;
+    width: 100%;
+    border: 1px solid #94a3b8;
+    border-radius: .5rem;
+    z-index: 0;
+}
+
+.acciones-mapa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .8rem;
+}
+
+.popup-tienda h3 {
+    margin: 0 0 .4rem;
+    font-size: 1rem;
+    color: #155e59;
+}
+
+.popup-tienda p {
+    margin: .4rem 0 0;
+    font-size: .85rem;
+}
+
+.foto-tienda {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: .3rem;
+    display: block;
+}
+
+/* Modal de Ticket */
+.ticket-encabezado {
+    text-align: center;
+    padding-bottom: .8rem;
+    border-bottom: 1px dashed #94a3b8;
+}
+
+.icono-ticket {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto .5rem;
+}
+
+.ticket-encabezado h2 {
+    margin: 0;
+}
+
+.ticket-subtitulo {
+    margin: .3rem 0 0;
+    font-size: .9rem;
+    color: #475569;
+}
+
+.ticket-datos {
+    margin: .8rem 0;
+    padding-bottom: .8rem;
+    border-bottom: 1px dashed #94a3b8;
+    font-size: .9rem;
+}
+
+.ticket-datos p {
+    margin: .3rem 0;
+    word-break: break-word;
+}
+
+.tabla-ticket {
+    margin-top: .5rem;
+    font-size: .9rem;
+}
+
+.tabla-ticket th,
+.tabla-ticket td {
+    padding: .4rem;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #modal-ticket,
+    #modal-ticket * {
+        visibility: visible;
+    }
+
+    #modal-ticket {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: 24rem;
+        margin: 0 auto;
+        border: 0;
+    }
+
+    #modal-ticket .botones-modal {
+        display: none;
+    }
+}

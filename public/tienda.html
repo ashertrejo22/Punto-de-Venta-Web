@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+    <script src="https://js.openpay.mx/openpay.v1.min.js"></script>
+    <script src="https://js.openpay.mx/openpay-data.v1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="/tienda.js" defer></script>
+    <script src="/mapa.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <header class="encabezado">
+            <h1> Papeleria Coapa S.A. de C.V.</h1>
+            <div class="acciones">
+                <button id="abrir-carrito" type="button">Ver carrito (0)</button>
+                <button id="btn-buscar-id" type="button">Consultar por ID</button>
+            </div>
+        </header>
+
+        <p id="estado-tienda" role="status">Cargando productos…</p>
+        <section id="catalogo-grid" class="grid-tienda"></section>
+
+        <!-- Sección de ubicación con mapa -->
+        <section id="ubicacion" class="seccion-ubicacion">
+            <h2>Visita nuestra tienda</h2>
+            <div id="mapa" aria-label="Ubicación de la tienda"></div>
+            <p class="acciones-mapa">
+                <a id="como-llegar-caminando" class="boton" target="_blank" rel="noopener noreferrer"> ¿Cómo llegar caminando? </a>
+                 <a id="como-llegar-coche" class="boton" target="_blank" rel="noopener noreferrer"> ¿Cómo llegar en coche? </a>
+                 <a id="como-llegar-publico" class="boton" target="_blank" rel="noopener noreferrer"> ¿Cómo llegar en transporte público? </a>
+            </p>
+        </section>
+
+        <!-- Modal Ver -->
+        <dialog id="modal-detalle" aria-labelledby="detalle-nombre">
+            <h2 id="detalle-nombre"></h2>
+            <img id="detalle-img" class="img-detalle" src="" alt="">
+            <p id="detalle-id"></p>
+            <p id="detalle-precio"></p>
+            <p id="detalle-stock"></p>
+            <p id="detalle-descripcion"></p>
+            <div class="botones-modal">
+                <button id="btn-agregar-detalle" type="button">Agregar al carrito</button>
+                <button id="btn-cerrar-detalle" type="button">Cerrar</button>
+            </div>
+        </dialog>
+
+        <!-- Modal Consultar -->
+        <dialog id="modal-consulta" aria-labelledby="titulo-consulta">
+            <h2 id="titulo-consulta">Consultar producto</h2>
+            <form id="form-consulta">
+                <label for="consulta-id">ID del producto</label>
+                <input id="consulta-id" type="number" min="1" step="1" required autofocus>
+                <div class="botones-modal">
+                    <button id="btn-enviar-consulta" type="submit">Buscar</button>
+                    <button id="btn-cerrar-consulta" type="button">Cerrar</button>
+                </div>
+            </form>
+            <p id="resultado-consulta" role="status"></p>
+        </dialog>
+
+        <!-- Modal Carrito -->
+        <dialog id="modal-carrito" aria-labelledby="titulo-carrito">
+            <h2 id="titulo-carrito">Carrito de compras</h2>
+            <p id="estado-carrito" role="status">El carrito está vacío.</p>
+            <div class="tabla-carrito">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Precio (MXN)</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Subtotal (MXN)</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filas-carrito"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="3">Total (MXN)</th>
+                            <td id="total-carrito">$0.00</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="acciones-carrito">
+                <button id="btn-ir-pagar" type="button" disabled>Pagar</button>
+                <button id="vaciar-carrito" type="button" disabled>Vaciar carrito</button>
+                <button id="cerrar-carrito" type="button">Seguir comprando</button>
+            </div>
+        </dialog>
+
+        <!-- Modal Pasarela -->
+        <dialog id="modal-pago" aria-labelledby="titulo-pago">
+            <h2 id="titulo-pago">Pago en Sandbox (Openpay)</h2>
+            <p id="pago-resumen" class="resumen-caja"></p>
+            <form id="formulario-pago" class="form-vertical">
+                <label for="titular">Nombre del titular</label>
+                <input id="titular" type="text" required>
+
+                <label for="email">Correo de prueba</label>
+                <input id="email" type="email" required>
+
+                <label for="tarjeta">Número de tarjeta de prueba</label>
+                <input id="tarjeta" type="text" inputmode="numeric" maxlength="19" required>
+
+                <div class="fila-doble">
+                    <div>
+                        <label for="mes">Mes (MM)</label>
+                        <input id="mes" type="number" min="1" max="12" required>
+                    </div>
+                    <div>
+                        <label for="anio">Año (AAAA)</label>
+                        <input id="anio" type="number" required>
+                    </div>
+                </div>
+
+                <label for="cvv">CVV de prueba</label>
+                <input id="cvv" type="password" inputmode="numeric" maxlength="4" required>
+
+                <div class="botones-modal">
+                    <button id="pagar" type="submit" disabled>Pagar en sandbox</button>
+                    <button id="btn-cerrar-pago" type="button">Volver a la tienda</button>
+                </div>
+            </form>
+            <p id="resultado-pago" role="status"></p>
+        </dialog>
+
+
+        <!-- Modal Ticket  -->
+        <dialog id="modal-ticket" aria-labelledby="ticket-titulo">
+            <div class="ticket-encabezado">
+                <img id="ticket-icono" class="icono-ticket" src="" alt="">
+                <h2 id="ticket-titulo"></h2>
+                <p id="ticket-subtitulo" class="ticket-subtitulo"></p>
+            </div>
+
+            <div class="ticket-datos">
+                <p><strong>Tienda:</strong> Papelería Coapa S.A. de C.V.</p>
+                <p><strong>Fecha:</strong> <span id="ticket-fecha"></span></p>
+                <p><strong>Cliente:</strong> <span id="ticket-cliente"></span></p>
+                <p><strong>Correo:</strong> <span id="ticket-correo"></span></p>
+                <p id="ticket-fila-id"><strong>ID de operación:</strong> <span id="ticket-id"></span></p>
+                <p id="ticket-fila-ref"><strong>Referencia:</strong> <span id="ticket-referencia"></span></p>
+                <p id="ticket-fila-motivo" hidden><strong>Motivo:</strong> <span id="ticket-motivo"></span></p>
+            </div>
+
+            <div id="ticket-detalle-compra">
+                <table class="tabla-ticket">
+                    <thead>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Cant.</th>
+                            <th scope="col">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticket-filas"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="2">Total pagado (MXN)</th>
+                            <td id="ticket-total"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="botones-modal">
+                <button id="btn-imprimir-ticket" type="button">Imprimir ticket</button>
+                <button id="btn-reintentar-pago" type="button" hidden>Intentar de nuevo</button>
+                <button id="btn-cerrar-ticket" type="button">Cerrar</button>
+            </div>
+        </dialog>
+    </main>
+</body>
+
+</html>

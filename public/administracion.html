@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración de productos</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="/administracion.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <header class="encabezado">
+            <h1>Administración</h1>
+            <div class="acciones">
+                <button id="btn-agregar" type="button">Agregar producto</button>
+                <a class="boton" href="/">Volver a la tienda</a>
+            </div>
+        </header>
+
+        <p id="estado-admin" role="status">Cargando catálogo…</p>
+
+        <div class="tabla-carrito">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Descripción</th>
+                        <th scope="col">Precio (MXN)</th>
+                        <th scope="col">Stock</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="filas-admin"></tbody>
+            </table>
+        </div>
+
+        <!-- Modal Subir -->
+        <dialog id="modal-agregar" aria-labelledby="titulo-agregar">
+            <h2 id="titulo-agregar">Agregar producto</h2>
+            <form id="form-agregar" class="form-vertical">
+                <label for="agregar-nombre">Nombre</label>
+                <input id="agregar-nombre" type="text" maxlength="100" required autofocus>
+
+                <div class="fila-doble">
+                    <div>
+                        <label for="agregar-precio">Precio (MXN)</label>
+                        <input id="agregar-precio" type="number" min="0" step="any" required>
+                    </div>
+                    <div>
+                        <label for="agregar-stock">Stock</label>
+                        <input id="agregar-stock" type="number" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <label for="agregar-descripcion">Descripción</label>
+                <textarea id="agregar-descripcion" rows="3" maxlength="250" required></textarea>
+
+                <label for="agregar-img">Imagen local o URL (opcional)</label>
+                <input id="agregar-img" type="text" list="lista-imagenes" placeholder="/img/foto.jpg">
+
+                <div class="botones-modal">
+                    <button id="guardar-agregar" type="submit">Guardar</button>
+                    <button id="cerrar-agregar" type="button">Cerrar</button>
+                </div>
+            </form>
+            <p id="estado-agregar" role="status"></p>
+        </dialog>
+
+        <!-- Modal Editar -->
+        <dialog id="modal-editar" aria-labelledby="titulo-editar">
+            <h2 id="titulo-editar">Modificar producto</h2>
+            <p id="info-actual" class="resumen-caja"></p>
+
+            <form id="form-editar" class="form-vertical">
+                <fieldset class="grupo-checks">
+                    <legend>¿Qué quieres modificar?</legend>
+                    <label class="opcion-check">
+                        <input id="chk-nombre" type="checkbox"> Nombre
+                    </label>
+                    <label class="opcion-check">
+                        <input id="chk-precio" type="checkbox"> Precio
+                    </label>
+                    <label class="opcion-check">
+                        <input id="chk-stock" type="checkbox"> Stock
+                    </label>
+                    <label class="opcion-check">
+                        <input id="chk-descripcion" type="checkbox"> Descripción
+                    </label>
+                    <label class="opcion-check">
+                        <input id="chk-imagen" type="checkbox"> Imagen (URL)
+                    </label>
+                </fieldset>
+
+                <p id="indicador-metodo" class="metodo-info">Selecciona al menos un campo.</p>
+
+                <label for="editar-nombre">Nombre</label>
+                <input id="editar-nombre" type="text" maxlength="100" disabled>
+
+                <div class="fila-doble">
+                    <div>
+                        <label for="editar-precio">Precio (MXN)</label>
+                        <input id="editar-precio" type="number" min="0" step="any" disabled>
+                    </div>
+                    <div>
+                        <label for="editar-stock">Stock</label>
+                        <input id="editar-stock" type="number" min="0" step="1" disabled>
+                    </div>
+                </div>
+
+                <label for="editar-descripcion">Descripción</label>
+                <textarea id="editar-descripcion" rows="3" maxlength="250" disabled></textarea>
+
+                <label for="editar-imagen">Imagen local o URL</label>
+                <input id="editar-imagen" type="text" list="lista-imagenes" placeholder="/img/foto.jpg" disabled>
+
+                <div class="botones-modal">
+                    <button id="guardar-editar" type="submit" disabled>Guardar cambios</button>
+                    <button id="cerrar-editar" type="button">Cerrar</button>
+                </div>
+            </form>
+            <p id="estado-editar" role="status"></p>
+        </dialog>
+        <datalist id="lista-imagenes"></datalist>
+    </main>
+</body>
+
+</html>
